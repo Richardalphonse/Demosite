@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EternalUnion - Personal Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-container": "#1b1c1a",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "on-surface": "#0d1c2e",
+                        "surface-tint": "#565e74",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "inverse-primary": "#bec6e0",
+                        "on-secondary-fixed": "#241a00",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#d5e3fc",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "surface-container": "#e6eeff",
+                        "outline": "#76777d",
+                        "secondary": "#735c00",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed": "#ffe088",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-tertiary-container": "#848481",
+                        "tertiary-fixed": "#e3e2df",
+                        "tertiary-fixed-dim": "#c7c7c3",
+                        "surface-variant": "#d5e3fc",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#464744",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#1b1c1a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#233144",
+                        "surface-dim": "#ccdbf3",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-container": "#745c00",
+                        "on-background": "#0d1c2e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "container-max": "1120px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Manrope"],
+                        "display": ["EB Garamond"],
+                        "headline-lg-mobile": ["EB Garamond"],
+                        "headline-sm": ["EB Garamond"],
+                        "body-lg": ["Manrope"],
+                        "headline-lg": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "label-md": ["Manrope"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "display": ["64px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "500" }],
+                        "headline-lg-mobile": ["36px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "headline-sm": ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-lg": ["48px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "500" }],
+                        "label-md": ["14px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "600" }]
+                    },
+                    boxShadow: {
+                        'ambient': '0 4px 20px -5px rgba(13, 28, 46, 0.03)',
+                        'ambient-hover': '0 10px 30px -5px rgba(13, 28, 46, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Hide scrollbar for gallery but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Gallery Zoom Effects */
+        .gallery-wrapper {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gallery-wrapper.zoomed-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            background-color: rgba(248, 249, 255, 0.98);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .dark .gallery-wrapper.zoomed-mode {
+            background-color: rgba(13, 28, 46, 0.98);
+        }
+
+        .gallery-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center center;
+            cursor: zoom-in;
+        }
+        
+        .gallery-wrapper.zoomed-mode .gallery-item {
+            width: 85vw !important;
+            max-width: 1200px;
+            height: 75vh !important;
+            cursor: zoom-out;
+        }
+        
+        .gallery-wrapper.zoomed-mode #galleryContainer {
+            align-items: center;
+            padding-left: 7.5vw;
+            padding-right: 7.5vw;
+            gap: 2rem;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface w-full sticky top-0 shadow-sm z-50 transition-all duration-300" id="navbar">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-unit md:py-4">
+<a class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity" href="#home">EternalUnion</a>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 scale-95 duration-200" href="#home">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary transition-colors duration-300 scale-95 duration-200" href="#about">About Me</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary transition-colors duration-300 scale-95 duration-200" href="#values">Life &amp; Values</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-secondary transition-colors duration-300 scale-95 duration-200" href="#gallery">Gallery</a>
+</div>
+<a class="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-primary-container text-on-primary rounded-DEFAULT font-label-md text-label-md hover:bg-inverse-surface transition-colors duration-300 shadow-ambient hover:shadow-ambient-hover" href="#contact">
+                Connect
+            </a>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Toggle menu" class="md:hidden text-primary p-2 focus:outline-none">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<!-- Bottom Nav Bar (Mobile only, rendered based on rules) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface shadow-[0_-4px_20px_-5px_rgba(13,28,46,0.05)] z-50 flex justify-around items-center py-3 px-4 border-t border-surface-variant/30">
+<a class="flex flex-col items-center justify-center text-secondary w-16" href="#home">
+<span class="material-symbols-outlined mb-1" data-icon="home" data-weight="fill">home</span>
+<span class="text-[10px] font-semibold tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-colors w-16" href="#about">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-[10px] font-semibold tracking-wide">About</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-colors w-16" href="#values">
+<span class="material-symbols-outlined mb-1" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-semibold tracking-wide">Values</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-colors w-16" href="#gallery">
+<span class="material-symbols-outlined mb-1" data-icon="photo_library">photo_library</span>
+<span class="text-[10px] font-semibold tracking-wide">Gallery</span>
+</a>
+</nav>
+<main class="pb-24 md:pb-0"> <!-- Padding bottom for mobile nav -->
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center justify-center overflow-hidden bg-surface-container-low px-margin-mobile md:px-margin-desktop py-24" id="home">
+<!-- Subtle background decorative element -->
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-secondary-container/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+<div class="max-w-container-max w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center relative z-10">
+<div class="col-span-1 md:col-span-6 flex flex-col items-start space-y-8 order-2 md:order-1">
+<div class="inline-flex items-center space-x-2 px-3 py-1 bg-secondary/10 rounded-full">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md text-secondary">Welcome</span>
+</div>
+<h1 class="font-display text-headline-lg-mobile md:text-display text-on-background max-w-xl">
+                        Sincere Heart, <br/>
+<span class="text-secondary italic">Global Mind.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">
+                        I believe in building connections that transcend borders. A blend of traditional values and modern ambition, seeking a partnership rooted in mutual respect and shared growth.
+                    </p>
+<div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
+<a class="w-full sm:w-auto px-8 py-3.5 bg-primary-container text-on-primary rounded-DEFAULT font-label-md text-label-md hover:bg-inverse-surface transition-all duration-300 shadow-ambient hover:shadow-ambient-hover text-center" href="#about">
+                            Discover My Journey
+                        </a>
+</div>
+</div>
+<div class="col-span-1 md:col-span-6 order-1 md:order-2 mb-12 md:mb-0 relative">
+<div class="aspect-[4/5] md:aspect-square w-full max-w-md mx-auto relative rounded-lg overflow-hidden shadow-ambient-hover group">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+<img class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700" data-alt="A striking portrait of a sophisticated individual in a bright, modern, minimalist setting. The lighting is soft and natural, casting gentle shadows. The mood is calm, confident, and ethereal. The color palette emphasizes soft cream backgrounds, deep navy clothing accents, and subtle warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6GoU9XEEPOjju7YuUH20jPek1384cX7Lj3HLAE9xQGPSG5FJQqTTlPNSNwwYPHbeP1mWO-N6qcTgpt04tOx6XoFoNgnW_G5uffVDzynSERLfDcJjcEWO1UJenMuBK57MPluA72DrXtIPmHotFurDOoZeup3PTTaH3P3uQTCyzzODQ98N21xnFlRdFkqyZoVHBMhezCmym_ioITnNEGgmF00A0soXvRRe3Yxe3lEK1uDirEdJUbmVldQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Air Gap -->
+<div class="h-24 md:h-32"></div>
+<!-- About Me Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-16 bg-background" id="about">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">Professional Journey &amp; Character</h2>
+<div class="w-12 h-0.5 bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Journey Details -->
+<div class="col-span-1 lg:col-span-7 space-y-12">
+<div class="bg-surface rounded-xl p-8 md:p-10 shadow-ambient border border-outline-variant/20 hover:shadow-ambient-hover transition-shadow duration-300">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center">
+<span class="material-symbols-outlined text-secondary mr-3 text-3xl" data-icon="work_history">work_history</span>
+                                The Path So Far
+                            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                                Over the past decade, my professional journey has been defined by a relentless pursuit of excellence and a deep commitment to meaningful work. Starting in strategic consulting, I learned to navigate complex global markets, eventually moving into sustainable enterprise development.
+                            </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                                The transition was not merely a career shift, but an alignment of my daily efforts with my core beliefs: that business should serve society, and that true success is measured by the positive impact left behind.
+                            </p>
+<!-- Skill Chips -->
+<div class="flex flex-wrap gap-3 mt-8">
+<span class="px-4 py-2 bg-secondary/10 text-secondary font-label-md text-label-md rounded-full">Strategic Vision</span>
+<span class="px-4 py-2 bg-secondary/10 text-secondary font-label-md text-label-md rounded-full">Global Operations</span>
+<span class="px-4 py-2 bg-secondary/10 text-secondary font-label-md text-label-md rounded-full">Mentorship</span>
+<span class="px-4 py-2 bg-secondary/10 text-secondary font-label-md text-label-md rounded-full">Cross-cultural Communication</span>
+</div>
+</div>
+</div>
+<!-- Personality Bento Box -->
+<div class="col-span-1 lg:col-span-5 grid grid-cols-2 gap-4">
+<div class="col-span-2 bg-surface-container-low rounded-xl p-6 shadow-ambient border border-outline-variant/10 flex flex-col items-center justify-center text-center aspect-[2/1]">
+<span class="material-symbols-outlined text-secondary text-4xl mb-2" data-icon="psychology">psychology</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">INFJ Personality</h4>
+<p class="font-body-sm text-sm text-on-surface-variant mt-2">Advocate, insightful, and deeply principled.</p>
+</div>
+<div class="col-span-1 bg-surface-container rounded-xl p-6 shadow-ambient border border-outline-variant/10 flex flex-col items-center justify-center text-center aspect-square">
+<span class="material-symbols-outlined text-on-primary-container text-3xl mb-2" data-icon="diversity_3">diversity_3</span>
+<h4 class="font-label-md text-label-md text-on-surface">Loyal</h4>
+</div>
+<div class="col-span-1 bg-surface-container rounded-xl p-6 shadow-ambient border border-outline-variant/10 flex flex-col items-center justify-center text-center aspect-square">
+<span class="material-symbols-outlined text-on-primary-container text-3xl mb-2" data-icon="trending_up">trending_up</span>
+<h4 class="font-label-md text-label-md text-on-surface">Ambitious</h4>
+</div>
+<div class="col-span-2 bg-surface-container rounded-xl p-6 shadow-ambient border border-outline-variant/10 flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="explore">explore</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Endlessly Curious</h4>
+<p class="text-sm text-on-surface-variant mt-1">Always seeking knowledge and new perspectives.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Air Gap -->
+<div class="h-24 md:h-32"></div>
+<!-- Life & Values Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-24 bg-surface-container-lowest relative overflow-hidden" id="values">
+<!-- Decorative background element -->
+<div class="absolute -left-32 top-1/2 -translate-y-1/2 w-96 h-96 bg-surface-variant/40 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">Core Principles</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">The foundations upon which I build my life, relationships, and endeavors. These are not just words, but daily practices.</p>
+</div>
+<div class="hidden md:block w-24 h-0.5 bg-secondary/50 mb-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Value 1 -->
+<div class="group p-8 bg-surface rounded-lg shadow-ambient hover:shadow-ambient-hover transition-all duration-300 border border-transparent hover:border-secondary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="eco">eco</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-6 block" data-icon="eco">eco</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Continuous Growth</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">A commitment to evolving intellectually, emotionally, and spiritually with every experience.</p>
+</div>
+<!-- Value 2 -->
+<div class="group p-8 bg-surface rounded-lg shadow-ambient hover:shadow-ambient-hover transition-all duration-300 border border-transparent hover:border-secondary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="balance">balance</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-6 block" data-icon="balance">balance</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Integrity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Upholding truth and honesty in all actions, ensuring alignment between words and deeds.</p>
+</div>
+<!-- Value 3 -->
+<div class="group p-8 bg-surface rounded-lg shadow-ambient hover:shadow-ambient-hover transition-all duration-300 border border-transparent hover:border-secondary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-6 block" data-icon="volunteer_activism">volunteer_activism</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Compassion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Approaching others with empathy, understanding, and a genuine desire to uplift.</p>
+</div>
+<!-- Value 4 -->
+<div class="group p-8 bg-surface rounded-lg shadow-ambient hover:shadow-ambient-hover transition-all duration-300 border border-transparent hover:border-secondary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="groups">groups</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl mb-6 block" data-icon="groups">groups</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Community</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fostering deep, meaningful connections and contributing to a supportive ecosystem.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Air Gap -->
+<div class="h-24 md:h-32"></div>
+<!-- Scrolling Gallery Section -->
+<section class="py-16 bg-background overflow-hidden relative" id="gallery">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-10 relative z-10">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">Moments in Time</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">A curated glimpse into life's quiet luxuries and memorable travels.</p>
+</div>
+<div class="gallery-wrapper relative w-full" id="galleryWrapper">
+<button aria-label="Close Zoom" class="absolute top-8 right-8 text-on-background p-2 rounded-full hover:bg-surface-variant transition-colors z-[110] hidden opacity-0 transition-opacity duration-300" id="closeZoomBtn">
+<span class="material-symbols-outlined text-3xl" data-icon="close">close</span>
+</button>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto gap-6 px-margin-mobile md:px-margin-desktop pb-8 hide-scrollbar snap-x snap-mandatory relative z-10 scroll-smooth" id="galleryContainer">
+<!-- Gallery Item 1 -->
+<div class="gallery-item flex-none w-[80vw] md:w-[400px] h-[500px] snap-center relative rounded-xl overflow-hidden shadow-ambient group cursor-pointer" onclick="toggleGalleryZoom(this)">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A beautifully composed photograph of a serene architectural detail, perhaps a sunlit archway or a quiet courtyard. The image features high-contrast black and white elements with soft, ethereal lighting typical of a high-end editorial spread. Minimalist and refined." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCclfyiavehESy-2fIjeEkIWl41kixCT3T0yks3zbf9fQjyarILFqqFpnuJrBDcfh-HDHymnKIw4s-grS-j7O7SQ3yD4HVn6S6Zz6hKMbXwKiLXem6JuYeMVKzJ23GqAKYWy3PO5jid_Ms_MOzd1rmsFlsJ7nr7_D2c8pVo3g-9lY_CKnVYZm7n89jokqflTI0sat-nC62_--odhG6gvwrCARI6ZuhHTcLUbBaBwG7dlIDI7rlGg2xWug"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+<div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="text-secondary-fixed text-xs font-semibold tracking-widest uppercase mb-2 block">Architecture</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Kyoto Reflections</h3>
+</div>
+</div>
+<!-- Gallery Item 2 -->
+<div class="gallery-item flex-none w-[80vw] md:w-[400px] h-[500px] snap-center relative rounded-xl overflow-hidden shadow-ambient group cursor-pointer" onclick="toggleGalleryZoom(this)">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="An elegant flat lay photography shot featuring a leather-bound journal, a fine fountain pen, and a cup of black coffee on a sleek marble table. Warm natural light spills across the scene, creating an atmosphere of quiet intellectual pursuit and sophisticated modern heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLWIkBLqWjGCsyo5qIfOOn4d1TLszEIGyh1ITcpIrbpZfp2FmMN3PNx0PxF1boTNgJnI52UVm00zLaG_Tam_zlhJykP651HUYxOajLrP4Wo89xYW4Al5KUEQOqQpUMUKl0ja7aqj_f356SgnT1sUOLnozjFSlVKOpl62T59DMsiDpcDzt7jXro_kG3hWuLCzUU4Qfz1J2yRDI2CAACL-RRHzDfabnGHHQF97iMT6xLYO47JHgppnmtFA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+<div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="text-secondary-fixed text-xs font-semibold tracking-widest uppercase mb-2 block">Lifestyle</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Morning Rituals</h3>
+</div>
+</div>
+<!-- Gallery Item 3 -->
+<div class="gallery-item flex-none w-[80vw] md:w-[400px] h-[500px] snap-center relative rounded-xl overflow-hidden shadow-ambient group cursor-pointer" onclick="toggleGalleryZoom(this)">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A wide landscape shot of a misty, forested mountain range at dawn. The colors are muted, relying on deep navy blues and soft cream fog to create a sense of vastness, tranquility, and ethereal beauty. Perfect for a premium, calm aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqfsnhsH0ybJWyAJob70hslXqWaMPHHNyvZJtUSB0CGGaSRXe7KEl9narBJCI7u1dMagkCNQDZ-3YGLMVd0BvO7gYZFIfQTJheM159PTae0qhhQMf0AfpRuCxJiFN3Dj13XcypSqKwUZtkp6KzsZuZ9mWxfvnEplCRaBytiZXxARpB_3aZmlqMz0z-nXcB1kN2t-6fQlBM5Aa-Y3LT5Dxd7l9IktC0oiddiZ-QmGtJPHvauSxLpWI-hQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+<div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="text-secondary-fixed text-xs font-semibold tracking-widest uppercase mb-2 block">Travel</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Highland Silence</h3>
+</div>
+</div>
+<!-- Gallery Item 4 -->
+<div class="gallery-item flex-none w-[80vw] md:w-[400px] h-[500px] snap-center relative rounded-xl overflow-hidden shadow-ambient group cursor-pointer pr-margin-desktop" onclick="toggleGalleryZoom(this)">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="A close-up, abstract detail shot of textured fabric or art, perhaps layered silk or canvas, rendered in soft cream and pale gold tones. The lighting is diffused, emphasizing the tactile quality and modern minimalist design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlTntrRoD-PcbJrmULFuvML6AieSS_R4mrKq9KXRHhGbxBPMqytskXeg_6zOIjcZHEJ8xQ3kLvS8waJ3naYEhDQ_d59oOTob-1V1UE4Jmkb53Ogq_QsT2VOosd4pBE8vVI5h-odPy9bORyjukA6djXYlbPyTdLSXaONtQHPZXPZE25ty9m3zNsB18a6IsozVhjgr2HNawpDNMrz59m-FDzvrUWi5SN-qSO0SIL2-qo9THb-MsMPx1nbw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+<div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<span class="text-secondary-fixed text-xs font-semibold tracking-widest uppercase mb-2 block">Details</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Tactile Studies</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-6 hidden md:flex relative z-10">
+<div class="flex space-x-2">
+<button class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" onclick="document.getElementById('galleryContainer').scrollBy({left: -400, behavior: 'smooth'})">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" onclick="document.getElementById('galleryContainer').scrollBy({left: 400, behavior: 'smooth'})">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Air Gap -->
+<div class="h-24 md:h-32"></div>
+<!-- Start a Conversation (Contact Form) -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 bg-surface-container-low border-t border-outline-variant/10" id="contact">
+<div class="max-w-4xl mx-auto bg-surface rounded-2xl shadow-ambient overflow-hidden border border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Info Side -->
+<div class="p-10 md:p-12 bg-primary-container text-on-primary flex flex-col justify-between">
+<div>
+<h2 class="font-display text-headline-lg-mobile text-on-primary mb-4">Start a Conversation</h2>
+<p class="font-body-md text-body-md text-on-primary-container mb-8">Whether you seek collaboration, connection, or simply wish to exchange ideas, I welcome sincere inquiries.</p>
+<div class="space-y-6">
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-secondary-fixed mt-1" data-icon="mail">mail</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-primary">Email</h4>
+<p class="font-body-md text-body-md text-on-primary-container">connect@eternalunion.co</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-secondary-fixed mt-1" data-icon="location_on">location_on</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-primary">Location</h4>
+<p class="font-body-md text-body-md text-on-primary-container">Global Presence, based in London</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 hidden md:block">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl opacity-50" data-icon="edit_note">edit_note</span>
+</div>
+</div>
+<!-- Form Side -->
+<div class="p-10 md:p-12 bg-surface">
+<form action="#" class="space-y-6" id="contactForm" method="POST">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="name">Name</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 px-0 py-2 font-body-md text-body-md text-on-surface transition-colors duration-300 placeholder-on-surface-variant/50" id="name" name="name" placeholder="Your full name" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="email">Email</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 px-0 py-2 font-body-md text-body-md text-on-surface transition-colors duration-300 placeholder-on-surface-variant/50" id="email" name="email" placeholder="your@email.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="intent">Primary Interest</label>
+<select class="w-full bg-transparent border-0 border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 px-0 py-2 font-body-md text-body-md text-on-surface transition-colors duration-300" id="intent" name="intent">
+<option value="collaboration">Professional Collaboration</option>
+<option value="mentorship">Mentorship</option>
+<option value="personal">Personal Connection</option>
+<option value="other">Other Inquiry</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="message">Message</label>
+<textarea class="w-full bg-transparent border-0 border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 px-0 py-2 font-body-md text-body-md text-on-surface transition-colors duration-300 placeholder-on-surface-variant/50 resize-none" id="message" name="message" placeholder="Share your thoughts..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary rounded-DEFAULT font-label-md text-label-md hover:bg-inverse-surface transition-colors duration-300 shadow-ambient flex items-center justify-center space-x-2 mt-4" id="contactSubmitBtn" type="submit">
+<span id="contactSubmitLabel">Send Message</span>
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+<p class="text-sm mt-2 hidden" id="contactFormStatus"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest w-full mt-gutter">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="mb-6 md:mb-0 flex flex-col items-center md:items-start">
+<span class="font-headline-sm text-headline-sm text-secondary dark:text-secondary-fixed mb-2">EternalUnion</span>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 EternalUnion. Sincerity in Every Step.</p>
+</div>
+<div class="flex space-x-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-300 opacity-80 hover:opacity-100" href="#contact">Contact Me</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple active nav state logic based on scroll position
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#navbar a[href^="#"]');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-secondary', 'border-secondary', 'dark:text-secondary-fixed', 'dark:border-secondary-fixed', 'border-b-2', 'pb-1');
+                    link.classList.add('text-on-surface-variant', 'dark:text-on-surface-variant');
+                    
+                    if (link.getAttribute('href').includes(current) && current !== '') {
+                        link.classList.remove('text-on-surface-variant', 'dark:text-on-surface-variant');
+                        link.classList.add('text-secondary', 'border-secondary', 'dark:text-secondary-fixed', 'dark:border-secondary-fixed', 'border-b-2', 'pb-1');
+                    }
+                });
+            });
+        });
+
+        // Gallery Immersive Zoom Logic
+        const galleryWrapper = document.getElementById('galleryWrapper');
+        const galleryContainer = document.getElementById('galleryContainer');
+        const closeZoomBtn = document.getElementById('closeZoomBtn');
+        let isGalleryZoomed = false;
+
+        function toggleGalleryZoom(element) {
+            if (!isGalleryZoomed) {
+                // Zoom in
+                isGalleryZoomed = true;
+                galleryWrapper.classList.add('zoomed-mode');
+                document.body.style.overflow = 'hidden'; 
+                
+                closeZoomBtn.classList.remove('hidden');
+                setTimeout(() => closeZoomBtn.classList.remove('opacity-0'), 50);
+
+                setTimeout(() => {
+                    centerElement(element);
+                }, 50);
+                
+            } else {
+                // Zoom out
+                isGalleryZoomed = false;
+                galleryWrapper.classList.remove('zoomed-mode');
+                document.body.style.overflow = '';
+                
+                closeZoomBtn.classList.add('opacity-0');
+                setTimeout(() => closeZoomBtn.classList.add('hidden'), 300);
+
+                setTimeout(() => {
+                    centerElement(element);
+                }, 50);
+            }
+        }
+
+        function centerElement(element) {
+            const containerRect = galleryContainer.getBoundingClientRect();
+            const elementRect = element.getBoundingClientRect();
+            const scrollLeft = galleryContainer.scrollLeft + elementRect.left - containerRect.left - (containerRect.width / 2) + (elementRect.width / 2);
+            
+            galleryContainer.scrollTo({
+                left: scrollLeft,
+                behavior: 'smooth'
+            });
+        }
+
+        closeZoomBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isGalleryZoomed) {
+                let maxVisibleArea = 0;
+                let mostVisibleElement = null;
+                
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    const containerRect = galleryContainer.getBoundingClientRect();
+                    
+                    const visibleWidth = Math.max(0, Math.min(rect.right, containerRect.right) - Math.max(rect.left, containerRect.left));
+                    if (visibleWidth > maxVisibleArea) {
+                        maxVisibleArea = visibleWidth;
+                        mostVisibleElement = item;
+                    }
+                });
+
+                if (mostVisibleElement) {
+                    toggleGalleryZoom(mostVisibleElement);
+                }
+            }
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isGalleryZoomed) {
+                closeZoomBtn.click();
+            }
+        });
+
+        // Contact form submission -> backend API
+        const contactForm = document.getElementById('contactForm');
+        const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+        const contactSubmitLabel = document.getElementById('contactSubmitLabel');
+        const contactFormStatus = document.getElementById('contactFormStatus');
+
+        function setStatus(message, isError) {
+            contactFormStatus.textContent = message;
+            contactFormStatus.classList.remove('hidden', 'text-error', 'text-secondary');
+            contactFormStatus.classList.add(isError ? 'text-error' : 'text-secondary');
+        }
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                intent: document.getElementById('intent').value,
+                message: document.getElementById('message').value.trim()
+            };
+
+            if (!payload.name || !payload.email || !payload.message) {
+                setStatus('Please fill in your name, email, and message.', true);
+                return;
+            }
+
+            contactSubmitBtn.disabled = true;
+            contactSubmitLabel.textContent = 'Sending...';
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || 'Something went wrong. Please try again.');
+                }
+
+                setStatus('Thank you — your message has been sent successfully.', false);
+                contactForm.reset();
+            } catch (err) {
+                setStatus(err.message || 'Could not send your message. Please try again later.', true);
+            } finally {
+                contactSubmitBtn.disabled = false;
+                contactSubmitLabel.textContent = 'Send Message';
+            }
+        });
+    </script>
+</body></html>

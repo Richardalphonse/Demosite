@@ -1,0 +1,17 @@
+{
+  "name": "eternalunion-site",
+  "version": "1.0.0",
+  "description": "EternalUnion personal profile site - frontend + backend",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
